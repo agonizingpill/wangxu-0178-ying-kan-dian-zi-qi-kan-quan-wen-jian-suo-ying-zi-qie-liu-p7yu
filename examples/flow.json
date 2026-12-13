@@ -1,0 +1,141 @@
+[
+  {
+    "action": "index_text",
+    "body": {
+      "doi": "10/a",
+      "channel": "纤维",
+      "title": "纤维检测",
+      "full_text": "棉纱拉伸 棉纱强度 棉纱湿度",
+      "withdrawn": false
+    },
+    "expect": {
+      "doi": "10/a"
+    }
+  },
+  {
+    "action": "index_text",
+    "body": {
+      "doi": "10/b",
+      "channel": "纤维",
+      "title": "棉纱简介",
+      "full_text": "各类植物纤维与分类",
+      "withdrawn": false
+    },
+    "expect": {
+      "doi": "10/b"
+    }
+  },
+  {
+    "action": "activate",
+    "body": {
+      "channel": "纤维",
+      "minimum": 2,
+      "margin": 0.3,
+      "boost": 4
+    },
+    "expect": {
+      "engine": "headline"
+    }
+  },
+  {
+    "action": "search",
+    "body": {
+      "request_id": "u",
+      "channel": "纤维",
+      "query": "棉纱",
+      "depth": 1
+    },
+    "expect": {
+      "served": [
+        "10/b"
+      ],
+      "baseline": [
+        "10/a"
+      ]
+    }
+  },
+  {
+    "action": "judge",
+    "body": {
+      "request_id": "u",
+      "target": "10/a"
+    },
+    "expect": {
+      "lift": -1.0
+    }
+  },
+  {
+    "action": "judge",
+    "body": {
+      "request_id": "u",
+      "target": "10/b"
+    },
+    "error": "duplicate_vote"
+  },
+  {
+    "action": "inspect",
+    "body": {
+      "inspection": "r",
+      "channel": "纤维"
+    },
+    "expect": {
+      "reverted": false
+    }
+  },
+  {
+    "action": "search",
+    "body": {
+      "request_id": "v",
+      "channel": "纤维",
+      "query": "棉纱 拉伸",
+      "depth": 1
+    },
+    "expect": {
+      "served": [
+        "10/b"
+      ]
+    }
+  },
+  {
+    "action": "judge",
+    "body": {
+      "request_id": "v",
+      "target": "10/a"
+    },
+    "expect": {
+      "lift": -1.0
+    }
+  },
+  {
+    "action": "inspect",
+    "body": {
+      "inspection": "p",
+      "channel": "纤维"
+    },
+    "expect": {
+      "reverted": true
+    }
+  },
+  {
+    "action": "inspect",
+    "body": {
+      "inspection": "w",
+      "channel": "纤维"
+    },
+    "error": "no_challenger"
+  },
+  {
+    "action": "search",
+    "body": {
+      "request_id": "y",
+      "channel": "纤维",
+      "query": "棉纱",
+      "depth": 1
+    },
+    "expect": {
+      "served": [
+        "10/a"
+      ]
+    }
+  }
+]
